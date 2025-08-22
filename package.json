@@ -1,0 +1,31 @@
+{
+  "name": "events-marketplace",
+  "version": "1.0.0",
+  "description": "Events Marketplace - A comprehensive event booking and management platform",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "mobile/user-app",
+    "mobile/host-app",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:user-app\" \"npm run dev:host-app\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:user-app": "cd mobile/user-app && npm start",
+    "dev:host-app": "cd mobile/host-app && npm start",
+    "build": "npm run build:backend && npm run build:user-app && npm run build:host-app",
+    "build:backend": "cd backend && npm run build",
+    "build:user-app": "cd mobile/user-app && npm run build",
+    "build:host-app": "cd mobile/host-app && npm run build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "install:all": "npm install && cd backend && npm install && cd ../mobile/user-app && npm install && cd ../host-app && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
